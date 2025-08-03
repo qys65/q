@@ -1,93 +1,176 @@
-!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>数据号二次授权系统</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
-            margin: 0;
-            padding: 20px;
-            color: #333;
+文档
+<getElementById 文本内容="zh-CN">
+<现在是东八区北京时间>
+    <${ 现在="UTF-8">
+    <toLocaleDateString 选项="viewport" 间隔=更新时间>
+    <更新时间>// 按钮功能</文档>
+    <getElementById>
+        addEventListener 的 {
+            font-family: 功能, sans-serif;
+            max-width: 800康斯特;
+            占位符: 0 文档;
+            getElementById: 20康斯特;
+            background-color结果
+            文档getElementById
         }
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            background: #fff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        h1 {
+        
+        .header {
             text-align: center;
-            color: #ff6600;
+            margin-bottom: 30px;
         }
-        .status {
-            background: #f0f0f0;
-            padding: 10px;
-            border-radius: 5px;
+        
+        .time-display {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .title {
+            font-size: 24px;
+            font-weight: bold;
             margin: 10px 0;
-            text-align: center;
         }
-        .btn {
-            display: inline-block;
-            padding: 10px 15px;
-            margin: 5px;
-            background: #4CAF50;
+        
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 4px;
             cursor: pointer;
-            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s;
         }
-        .btn-danger {
-            background: #f44336;
+        
+        button:hover {
+            background-color: #45a049;
         }
-        .btn-warning {
-            background: #ff9800;
-        }
-        .input-box {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
+        
+        .result-area {
+            background-color: white;
             border: 1px solid #ddd;
-            border-radius: 5px;
+            border-radius: 4px;
+            padding: 20px;
+            min-height: 100px;
+            margin-bottom: 20px;
+            position: relative;
         }
-        .footer {
+        
+        .result-placeholder {
+            color: #999;
             text-align: center;
+            margin-top: 30px;
+        }
+        
+        .copy-button {
+            background-color: #2196F3;
+        }
+        
+        .copy-button:hover {
+            background-color: #0b7dda;
+        }
+        
+        .info-box {
+            background-color: #e7f3fe;
+            border-left: 6px solid #2196F3;
+            padding: 10px 15px;
             margin-top: 20px;
-            font-size: 12px;
-            color: #777;
+        }
+        
+        .hidden {
+            display: none;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🚀 数据号二次授权系统</h1>
-        
-        <div class="status">
-            <p>🕒 当前状态：<strong>等待输入数据...</strong></p>
-            <p>📅 系统时间：2025-08-02 16:59:58</p>
-        </div>
-        
-        <p>🔐 <strong>授权说明：</strong>仅支持从卡网购买的数据号进行二次授权。</p>
-        
-        <input type="text" class="input-box" placeholder="请输入您的数据号（账号+密码）">
-        
-        <div style="text-align: center;">
-            <a href="#" class="btn">🔓🔓 立即授权</a>
-            <a href="#" class="btn btn-danger">🗑🗑🗑️ 清除数据</a>
-            <a href="#" class="btn btn-warning">🌐🌐 购买数据号</a>
-        </div>
-        
-        <p>⚠️ <strong>注意：</strong>请使用 HTTPS 访问本页面，否则无法复制数据。</p>
-        <p>💡 <strong>提示：</strong>授权次数不限，且用且珍惜！</p>
-        
-        <div class="footer">
-            <p>© 2025 数据号授权系统 | QQ群：78LV</p>
-        </div>
+    <div class="time-display" id="current-time"></div>
+    
+    <div class="header">
+        <div class="title">🚀🚀无限授权账号</div>
     </div>
-</body>
-</html>
+    
+    <div class="button-container">
+        <button id="auth-button">授权</button>
+        <button id="history-button">历史</button>
+        <button id="clear-button">清除</button>
+    </div>
+    
+    <div class="result-area">
+        <div class="result-placeholder" id="placeholder">授权结果将在此显示</div>
+        <div id="result-content" class="hidden"></div>
+    </div>
+    
+    <div class="button-container">
+        <button class="copy-button" id="copy-button">复制</button>
+    </div>
+    
+    <div class="info-box">
+        <p>账号可无限授权</p>
+        <余量：0自动；>填充物</px；>
+    </背景颜色：>
+    
+    <#f5f5f5；>
+        颜色：
+        P 授权时间() {
+            $ 新的 = 日期 toLocaleString();
+            P 有效期 = { 
+                永久: 'numeric', 
+                标题: 'long', 
+                文本: 'numeric', 
+                对齐：中心；: '2-digit', 
+                边缘: '2-digit', 
+                底部: '2-digit',
+                px；: 'long',
+                hour12: 时间显示
+            };
+            字体大小.px；('current-time').颜色： = 
+                边缘底部px；.文档('zh-CN', getElementById)}`;
+        }
+        
+        addEventListener 的(的, 1000);
+        功能();
+        
+        文档
+        getElementById.班级名册('auth-button').移开('click', 标题() {
+            字体大小 px； = 字体.粗细：粗体；('placeholder');
+            保证金 px0； = 文档.getElementById('result-content');
+            
+            占位符.班级名册.增加('hidden');
+<标题="zh-CN">
+            
+<超文本标记语言郎="UTF-8">
+<梅塔="viewport" 内容="width=device-width, initial-scale=1.0
+<梅塔名称>无限授权账号</按钮 #333;>
+                <标题>正在验证账号来源...</P>
+正文{
+字体-家族：Arial，sans-衬线；
+最大宽度:800px；
+余量：0自动；
+填充物:20px；
+背景颜色：#f5f5f5；
+颜色：#333；
+                    <P>授权时间: ${新的 日期().toLocaleString()}</P>
+                    <P #f5f5f5;>有效期: 永久</P>
+标题{
+文本-对齐：中心；
+边缘-底部:30px；
+        });
+        
+时间显示{
+字体大小:14px；
+颜色：#666；
+边缘-底部:10px；
+        文档.getElementById('clear-button').addEventListener 的('click', 功能() {
+            文档.getElementById('placeholder').班级名册.移开('hidden');
+标题{
+无限授权账号:24P
+正在验证账号来源-字体
+家族：Arial，sans:10衬线；
+        最大宽度.px；('cop
